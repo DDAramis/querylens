@@ -21,7 +21,7 @@ interface RawPlan {
   'Actual Total Time'?: number
   'Actual Rows'?: number
   'Actual Loops'?: number
-  Plans: RawPlan[]
+  Plans?: RawPlan[]
 }
 
 interface RawExplainEntry {
@@ -50,6 +50,6 @@ function convert(raw: RawPlan): PlanNode {
     actualTotalTime: raw['Actual Total Time'],
     actualRows: raw['Actual Rows'],
     actualLoops: raw['Actual Loops'],
-    children: raw.Plans.map(convert),
+    children: (raw.Plans ?? []).map(convert),
   }
 }
