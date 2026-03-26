@@ -1,13 +1,22 @@
 import { useState } from 'react'
+import { parsePlan, PlanNode } from './lib/parsePlan'
 import './App.css'
 
 function App() {
   const [input, setInput] = useState('')
-  const [parsed, setParsed] = useState<string | null>(null)
+  const [plan, setPlan] = useState<PlanNode | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const handleVisualize = () => {
     if (!input.trim()) return
-    setParsed(input)
+    try {
+      const parsed = parsePlan(input)
+      setPlan(parsed)
+      setError(null)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Parse error')
+      setPlan(null)
+    }
   }
 
   return (
@@ -31,11 +40,11 @@ function App() {
       </section>
 
       <section className="output-panel">
-        {parsed ? (
-          <pre className="raw-output">{parsed}</pre>
-        ) : (
-          <p className="placeholder">No plan loaded yet.</p>
+        {error && <p className="error">{error}</p>}
+        {plan && !error && (
+          <pre className="raw-output">{JSON.stringify(plan, null, 2)}</pre>
         )}
+        {!plan && !error && <p className="placeholder">No plan loaded yet.</p>}
       </section>
     </div>
   )

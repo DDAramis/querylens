@@ -72,3 +72,10 @@
   white-space: pre-wrap;
   margin: 0;
 }
+
+.error {
+  color: #c0392b;
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+}
