@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { parsePlan, PlanNode } from './lib/parsePlan'
+import { PlanTree } from './components/PlanTree'
 import './App.css'
 
 function App() {
@@ -41,9 +42,7 @@ function App() {
 
       <section className="output-panel">
         {error && <p className="error">{error}</p>}
-        {plan && !error && (
-          <pre className="raw-output">{JSON.stringify(plan, null, 2)}</pre>
-        )}
+        {plan && !error && <PlanTree node={plan} />}
         {!plan && !error && <p className="placeholder">No plan loaded yet.</p>}
       </section>
     </div>

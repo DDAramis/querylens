@@ -79,3 +79,35 @@
   font-family: ui-monospace, monospace;
   font-size: 0.9rem;
 }
+
+.tree-node {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+}
+
+.tree-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.tree-row:hover {
+  background: #f3f4f6;
+}
+
+.tree-toggle {
+  color: #6b7280;
+  width: 12px;
+}
+
+.tree-label {
+  font-weight: 600;
+  flex: 1;
+}
+
+.tree-cost {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
