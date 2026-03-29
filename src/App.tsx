@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { parsePlan, PlanNode } from './lib/parsePlan'
 import { PlanTree } from './components/PlanTree'
+import { NodeDetails } from './components/NodeDetails'
 import './App.css'
 
 function App() {
   const [input, setInput] = useState('')
   const [plan, setPlan] = useState<PlanNode | null>(null)
+  const [selected, setSelected] = useState<PlanNode | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const handleVisualize = () => {
@@ -13,10 +15,12 @@ function App() {
     try {
       const parsed = parsePlan(input)
       setPlan(parsed)
+      setSelected(parsed)
       setError(null)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Parse error')
       setPlan(null)
+      setSelected(null)
     }
   }
 
@@ -40,10 +44,15 @@ function App() {
         </button>
       </section>
 
-      <section className="output-panel">
-        {error && <p className="error">{error}</p>}
-        {plan && !error && <PlanTree node={plan} />}
-        {!plan && !error && <p className="placeholder">No plan loaded yet.</p>}
+      <section className="workspace">
+        <div className="tree-panel">
+          {error && <p className="error">{error}</p>}
+          {plan && !error && (
+            <PlanTree node={plan} selected={selected} onSelect={setSelected} />
+          )}
+          {!plan && !error && <p className="placeholder">No plan loaded yet.</p>}
+        </div>
+        <NodeDetails node={selected} />
       </section>
     </div>
   )
