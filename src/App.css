@@ -15,7 +15,7 @@
 
 .subtitle {
   margin: 0.25rem 0 0;
-  color: #777;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -32,10 +32,12 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9rem;
   padding: 0.75rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 6px;
   resize: vertical;
   box-sizing: border-box;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .btn-primary {
@@ -44,13 +46,13 @@
   font-size: 0.95rem;
   border: none;
   border-radius: 6px;
-  background: #2563eb;
+  background: var(--accent);
   color: white;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  background: #1d4ed8;
+  background: var(--accent-hover);
 }
 
 .workspace {
@@ -61,14 +63,16 @@
 }
 
 .tree-panel {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
+  background: var(--surface);
   border-radius: 6px;
   padding: 1rem;
   overflow-x: auto;
 }
 
 .details-panel {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
+  background: var(--surface);
   border-radius: 6px;
   padding: 1rem;
 }
@@ -88,11 +92,11 @@
   display: flex;
   justify-content: space-between;
   padding: 0.25rem 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--border);
 }
 
 .details-row dt {
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .details-row dd {
@@ -101,20 +105,13 @@
 }
 
 .placeholder {
-  color: #999;
+  color: var(--text-muted);
   font-style: italic;
   margin: 0;
 }
 
-.raw-output {
-  font-family: ui-monospace, monospace;
-  font-size: 0.85rem;
-  white-space: pre-wrap;
-  margin: 0;
-}
-
 .error {
-  color: #c0392b;
+  color: var(--danger);
   margin: 0;
   font-family: ui-monospace, monospace;
   font-size: 0.9rem;
@@ -134,19 +131,19 @@
 }
 
 .tree-row:hover {
-  background: #f3f4f6;
+  background: var(--surface-hover);
 }
 
 .tree-row-selected {
-  background: #dbeafe;
+  background: var(--select);
 }
 
 .tree-row-selected:hover {
-  background: #bfdbfe;
+  background: var(--select);
 }
 
 .tree-toggle {
-  color: #6b7280;
+  color: var(--text-muted);
   width: 12px;
 }
 
@@ -156,6 +153,6 @@
 }
 
 .tree-cost {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
