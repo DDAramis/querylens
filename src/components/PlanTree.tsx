@@ -5,11 +5,12 @@ import { PlanNodeRow } from './PlanNodeRow'
 interface Props {
   node: PlanNode
   depth?: number
+  maxCost: number
   selected: PlanNode | null
   onSelect: (node: PlanNode) => void
 }
 
-export function PlanTree({ node, depth = 0, selected, onSelect }: Props) {
+export function PlanTree({ node, depth = 0, maxCost, selected, onSelect }: Props) {
   const [open, setOpen] = useState(true)
 
   return (
@@ -18,6 +19,7 @@ export function PlanTree({ node, depth = 0, selected, onSelect }: Props) {
         node={node}
         open={open}
         selected={selected === node}
+        maxCost={maxCost}
         onToggle={() => setOpen(!open)}
         onSelect={() => onSelect(node)}
       />
@@ -27,6 +29,7 @@ export function PlanTree({ node, depth = 0, selected, onSelect }: Props) {
             key={i}
             node={child}
             depth={depth + 1}
+            maxCost={maxCost}
             selected={selected}
             onSelect={onSelect}
           />

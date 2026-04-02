@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { parsePlan, PlanNode } from './lib/parsePlan'
+import { maxTotalCost } from './lib/heatmap'
 import { PlanTree } from './components/PlanTree'
 import { NodeDetails } from './components/NodeDetails'
 import './App.css'
@@ -48,7 +49,12 @@ function App() {
         <div className="tree-panel">
           {error && <p className="error">{error}</p>}
           {plan && !error && (
-            <PlanTree node={plan} selected={selected} onSelect={setSelected} />
+            <PlanTree
+              node={plan}
+              maxCost={maxTotalCost(plan)}
+              selected={selected}
+              onSelect={setSelected}
+            />
           )}
           {!plan && !error && <p className="placeholder">No plan loaded yet.</p>}
         </div>
