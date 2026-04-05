@@ -3,6 +3,7 @@ import { parsePlan, PlanNode } from './lib/parsePlan'
 import { maxTotalCost } from './lib/heatmap'
 import { PlanTree } from './components/PlanTree'
 import { NodeDetails } from './components/NodeDetails'
+import { SAMPLES } from './data/samples'
 import './App.css'
 
 function App() {
@@ -25,6 +26,12 @@ function App() {
     }
   }
 
+  const handleSample = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const idx = Number(e.target.value)
+    if (Number.isNaN(idx) || idx < 0) return
+    setInput(SAMPLES[idx].plan)
+  }
+
   return (
     <div className="app">
       <header className="app-header">
@@ -33,6 +40,16 @@ function App() {
       </header>
 
       <section className="input-panel">
+        <div className="input-toolbar">
+          <select className="sample-select" defaultValue="-1" onChange={handleSample}>
+            <option value="-1">Load sample…</option>
+            {SAMPLES.map((s, i) => (
+              <option key={s.name} value={i}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+        </div>
         <textarea
           className="input-textarea"
           value={input}
