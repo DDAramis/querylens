@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { parsePlan, PlanNode } from './lib/parsePlan'
 import { maxTotalCost } from './lib/heatmap'
-import { PlanTree } from './components/PlanTree'
+import { PlanTree, collectPaths } from './components/PlanTree'
 import { NodeDetails } from './components/NodeDetails'
 import { SAMPLES } from './data/samples'
 import './App.css'
@@ -10,6 +10,7 @@ function App() {
   const [input, setInput] = useState('')
   const [plan, setPlan] = useState<PlanNode | null>(null)
   const [selected, setSelected] = useState<PlanNode | null>(null)
+  const [expanded, setExpanded] = useState<Set<string>>(new Set())
   const [error, setError] = useState<string | null>(null)
 
   const handleVisualize = () => {
@@ -18,12 +19,22 @@ function App() {
       const parsed = parsePlan(input)
       setPlan(parsed)
       setSelected(parsed)
+      setExpanded(new Set(collectPaths(parsed)))
       setError(null)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Parse error')
       setPlan(null)
       setSelected(null)
     }
+  }
+
+  const togglePath = (path: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(path)) next.delete(path)
+      else next.add(path)
+      return next
+    })
   }
 
   const handleSample = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -69,7 +80,9 @@ function App() {
             <PlanTree
               node={plan}
               maxCost={maxTotalCost(plan)}
+              expanded={expanded}
               selected={selected}
+              onToggle={togglePath}
               onSelect={setSelected}
             />
           )}
